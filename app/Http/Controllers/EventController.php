@@ -72,6 +72,14 @@ class EventController extends Controller
 
     public function combos(){
         $data = $this->eventRepository->combos();
+        $data->each(function ($event) {
+            if ($event->image_url) {
+                $event->image_url = url('storage/' . $event->image_url);
+            }
+            if ($event->deadline) {
+                $event->deadline = Carbon::parse($event->deadline)->translatedFormat('jS F Y');
+            }
+        });
         return ApiResponseClass::sendResponse($data, '', 200);
     }
 }

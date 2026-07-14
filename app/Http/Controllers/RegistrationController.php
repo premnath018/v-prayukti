@@ -63,7 +63,7 @@ class RegistrationController extends Controller
         $applicationNumber = str_pad($applicationCount + 1, 3, '0', STR_PAD_LEFT); // Padded to 3 digits
 
         // Generate the application ID (format: VPK + Event ID + Application Number)
-        $applicationId = 'VPK' . str_pad($eventId, 2, '0', STR_PAD_LEFT) . $applicationNumber;
+        $applicationId = 'VTX' . str_pad($eventId, 2, '0', STR_PAD_LEFT) . $applicationNumber;
 
         // Handle the payment proof file upload
         $proofOfPaymentUrl = null;
